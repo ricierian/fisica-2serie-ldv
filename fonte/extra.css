@@ -193,3 +193,13 @@ body.com-calc .wrap{padding-bottom:96px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .calc-exp.calc-final{color:var(--lane)}}
 @media print{.calc,.calc-fab{display:none!important}}
 :root[data-theme="dark"] .calc-exp.calc-final{color:var(--lane)}
+
+/* Pegadinha em lista: uma linha por alternativa errada */
+.erros{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.erros b{white-space:normal}
+
+/* Recuperação anual: laranja-avermelhado do LDV com preto */
+.th-recup, :root.th-recup{--sign:#C2410C;--lane:#FFB070;--road:#141414;--road-ink:#FFF3EA;--lvb-line:#FFB070}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-recup, :root:not([data-theme="light"]) .th-recup{--sign:#D9541C;--lane:#FFBE85;--road:#0A0A0A}}
+:root[data-theme="dark"].th-recup, :root[data-theme="dark"] .th-recup{--sign:#D9541C;--lane:#FFBE85;--road:#0A0A0A}
+.th-recup .plate-deco{opacity:.45}

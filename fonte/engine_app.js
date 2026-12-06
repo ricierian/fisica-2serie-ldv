@@ -51,6 +51,32 @@ const SITE = {
           intro: `Material do ${LIVRO_2S}, capítulo 18.`,
           tools: TOOLS5, Q: QL5 }
       ]
+    },
+    {
+      id: 'recuperacao', ico: 'R', nome: 'Recuperação anual', cls: 'th-recup', estilo: 'recup',
+      resumo: `Quatro listas de revisão do ano todo: óptica geométrica, refração e lentes, termologia, ondulatória e acústica.`,
+      listas: [
+        { id: 'optica-espelhos', key: 'ldv2-recup-optica-espelhos-v1', num: 1, cls: 'th-optica', estilo: 'raio',
+          titulo: 'Óptica geométrica e espelhos',
+          resumo: `Propagação retilínea da luz, câmara escura, espelho plano, espelhos esféricos e equação de Gauss.`,
+          intro: `Revisão de óptica geométrica: sombras e câmara escura, espelho plano e espelhos côncavos e convexos.`,
+          tools: TOOLS7, Q: QL7 },
+        { id: 'refracao-lentes', key: 'ldv2-recup-refracao-lentes-v1', num: 2, cls: 'th-optica', estilo: 'raio',
+          titulo: 'Refração, reflexão total e lentes',
+          resumo: `Índice de refração, Lei de Snell, ângulo limite, lentes esféricas e defeitos da visão.`,
+          intro: `Revisão de refração: Lei de Snell, reflexão total, lentes e correção da visão.`,
+          tools: TOOLS8, Q: QL8 },
+        { id: 'termologia', key: 'ldv2-recup-termologia-v1', num: 3, cls: 'th-termo', estilo: 'termo',
+          titulo: 'Termologia integrada',
+          resumo: `Transferência de calor, dilatação térmica, calorimetria, gases e 1ª Lei da Termodinâmica.`,
+          intro: `Revisão de termologia: processos de transferência de calor e dilatação, junto com calorimetria, gases e 1ª Lei.`,
+          tools: TOOLS9, Q: QL9 },
+        { id: 'ondulatoria-acustica', key: 'ldv2-recup-ondulatoria-acustica-v1', num: 4, cls: 'th-ondas', estilo: 'onda',
+          titulo: 'Ondulatória e acústica',
+          resumo: `Equação fundamental das ondas, eco, qualidades do som, cordas e tubos, interferência e efeito Doppler.`,
+          intro: `Revisão de ondas e som: v = λ · f, eco, altura, intensidade e timbre, cordas e tubos sonoros, interferência e Doppler.`,
+          tools: TOOLS10, Q: QL10 }
+      ]
     }
   ]
 };
@@ -117,12 +143,17 @@ function stats(l){ const s = load(l.key); let n = 0, c = 0; l.Q.forEach((q,i)=>{
 function plate(eyebrow, title, sub){
   $('eyebrow').textContent = eyebrow; $('ptitle').textContent = title; $('psub').textContent = sub;
   const r = document.documentElement;
-  SITE.temas.forEach(t => t.cls && r.classList.remove(t.cls));
-  if (T && T.cls) r.classList.add(T.cls);
-  $('deco').innerHTML = T ? decoTema(T.estilo) : '';
+  SITE.temas.forEach(t => { if (t.cls) r.classList.remove(t.cls); (t.listas || []).forEach(l => l.cls && r.classList.remove(l.cls)); });
+  const cl = (LI && LI.cls) || (T && T.cls);
+  if (cl) r.classList.add(cl);
+  $('deco').innerHTML = T ? decoTema((LI && LI.estilo) || T.estilo) : '';
 }
 /* Enfeite do cabeçalho de cada tema */
 function decoTema(e){
+  if (e === 'recup'){
+    let w = 'M150 52'; for (let x = 150; x <= 216; x += 3) w += ` L${x} ${(52 - 9 * Math.sin(2 * Math.PI * (x - 150) / 22)).toFixed(1)}`;
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><polygon points="8,64 32,18 56,64" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="0" y1="44" x2="26" y2="40" stroke="currentColor" stroke-width="2.5"/><line x1="40" y1="42" x2="70" y2="30" stroke="currentColor" stroke-width="2"/><line x1="40" y1="44" x2="70" y2="50" stroke="currentColor" stroke-width="2"/><rect x="98" y="10" width="14" height="50" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="105" cy="66" r="10" fill="currentColor"/><rect x="102" y="30" width="6" height="34" fill="currentColor"/><path d="${w}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
+  }
   if (e === 'onda'){
     let d = 'M0 40'; for (let x = 0; x <= 220; x += 4) d += ` L${x} ${(40 - 14 * Math.sin(2 * Math.PI * x / 55)).toFixed(1)}`;
     return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/><path d="${d}" transform="translate(0 22)" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>`;
@@ -139,7 +170,7 @@ function decoTema(e){
 }
 /* Trilha de progresso: estrada (carro), onda (corda), raio de luz ou termômetro */
 function trilha(n){
-  const e = (T && T.estilo) || 'estrada';
+  const e = (LI && LI.estilo) || (T && T.estilo) || 'estrada';
   if (e === 'onda'){
     let d = 'M0 15'; for (let x = 0; x <= 1000; x += 4) d += ` L${x} ${(15 - 10 * Math.sin(2 * Math.PI * x * n / 1000)).toFixed(2)}`;
     return `<div class="lane2 ln-onda" id="lane" data-estilo="onda">

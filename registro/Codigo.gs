@@ -36,7 +36,11 @@ const LISTAS = [
   ['Termologia', 'Lista 3'],
   ['Termologia', 'Lista 4'],
   ['Ondulatória', 'Lista 1'],
-  ['Ondulatória', 'Lista 2']
+  ['Ondulatória', 'Lista 2'],
+  ['Recuperação anual', 'Lista 1'],
+  ['Recuperação anual', 'Lista 2'],
+  ['Recuperação anual', 'Lista 3'],
+  ['Recuperação anual', 'Lista 4']
 ];
 const LINHAS = 80; // linhas preparadas por turma
 
